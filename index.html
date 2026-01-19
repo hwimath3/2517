@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>극한 변형문제 퀴즈 - 17번</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #4CAF50;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .problem-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .problem-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-group input {
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            width: 120px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            display: none;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .hint-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .hint-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .hint-box p {
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .solution-box {
+            background: #e7f3ff;
+            border: 1px solid #b3d7ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .solution-box h4 {
+            color: #004085;
+            margin-bottom: 10px;
+        }
+
+        .solution-box p {
+            color: #004085;
+            line-height: 1.8;
+        }
+
+        .btn-hint {
+            background: #ffc107;
+            color: #333;
+            margin-left: 10px;
+        }
+
+        .result-card {
+            display: none;
+            text-align: center;
+        }
+
+        .result-card h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-text {
+            font-size: 1.2rem;
+            color: #666;
+            margin: 20px 0;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .original-problem {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .original-problem h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .original-problem p {
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>극한 변형문제 퀴즈</h1>
+            <p>무리함수의 극한 - 유리화 기법</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">문제 1 / 10</div>
+
+        <div class="card original-problem">
+            <h3>원본 문제 (17번)</h3>
+            <p>lim<sub>x→∞</sub> (√(1 + 8x + x²) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;"><strong>핵심 아이디어:</strong> √(x² + 8x + 1) = |x|√(1 + 8/x + 1/x²) → x(1 + 4/x + ...) as x→∞</p>
+        </div>
+
+        <div class="card" id="quizCard">
+            <div class="problem-number" id="problemNumber">문제 1</div>
+            <div class="problem-text" id="problemText"></div>
+
+            <div class="input-group">
+                <label>답:</label>
+                <input type="number" id="answer" placeholder="정수 입력" step="any">
+                <button class="btn btn-primary" id="submitBtn" onclick="checkAnswer()">제출</button>
+                <button class="btn btn-hint" id="hintBtn" onclick="showHint()">힌트</button>
+            </div>
+
+            <div class="hint-box" id="hintBox">
+                <h4>힌트</h4>
+                <p id="hintText"></p>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div class="solution-box" id="solutionBox">
+                <h4>풀이</h4>
+                <p id="solutionText"></p>
+            </div>
+
+            <button class="btn btn-next" id="nextBtn" onclick="nextProblem()">다음 문제</button>
+        </div>
+
+        <div class="card result-card" id="resultCard">
+            <h2>퀴즈 완료!</h2>
+            <div class="score" id="finalScore">0</div>
+            <div class="score-text" id="scoreText">10문제 중 0문제 정답</div>
+            <button class="btn btn-restart" onclick="restartQuiz()">다시 풀기</button>
+        </div>
+    </div>
+
+    <script>
+        const problems = [
+            {
+                text: "lim<sub>x→∞</sub> (√(x² + 6x + 1) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.",
+                answer: 4,
+                hint: "√(x² + 6x + 1) = x√(1 + 6/x + 1/x²)로 변형하고, x→∞일 때 √(1 + 6/x + 1/x²) ≈ 1 + 3/x를 이용하세요.",
+                solution: "√(x² + 6x + 1) = x√(1 + 6/x + 1/x²) ≈ x(1 + 3/x) = x + 3<br>따라서 √(x² + 6x + 1) - ax = x + 3 - ax<br>극한이 존재하려면 a = 1이어야 하고, 이때 극한값 b = 3<br>∴ a + b = 1 + 3 = 4"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(x² + 10x + 2) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.",
+                answer: 6,
+                hint: "√(x² + 10x + 2) = x√(1 + 10/x + 2/x²)로 변형하세요. 최고차항의 계수가 1이므로 a = 1입니다.",
+                solution: "√(x² + 10x + 2) = x√(1 + 10/x + 2/x²) ≈ x(1 + 5/x) = x + 5<br>a = 1일 때, lim(x + 5 - x) = 5 = b<br>∴ a + b = 1 + 5 = 6"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(4x² + 12x + 1) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.",
+                answer: 5,
+                hint: "√(4x² + 12x + 1) = 2x√(1 + 3/x + 1/(4x²))입니다. 최고차항의 계수에 주의하세요.",
+                solution: "√(4x² + 12x + 1) = 2x√(1 + 3/x + 1/(4x²)) ≈ 2x(1 + 3/(2x)) = 2x + 3<br>극한이 존재하려면 a = 2이고, b = 3<br>∴ a + b = 2 + 3 = 5"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(9x² + 24x + 5) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.",
+                answer: 7,
+                hint: "√(9x²) = 3x이므로 a = 3입니다. 유리화를 이용해 b를 구하세요.",
+                solution: "√(9x² + 24x + 5) = 3x√(1 + 8/(3x) + 5/(9x²)) ≈ 3x(1 + 4/(3x)) = 3x + 4<br>a = 3, b = 4<br>∴ a + b = 3 + 4 = 7"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(x² - 4x + 3) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.",
+                answer: -1,
+                hint: "x의 계수가 음수인 경우입니다. √(x² - 4x + 3) ≈ x - 2로 근사됩니다.",
+                solution: "√(x² - 4x + 3) = x√(1 - 4/x + 3/x²) ≈ x(1 - 2/x) = x - 2<br>a = 1일 때, b = -2<br>∴ a + b = 1 + (-2) = -1"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(x² + 2x + 1) - ax) = b를 만족시키는 상수 a, b에 대하여 ab의 값을 구하시오.",
+                answer: 1,
+                hint: "x² + 2x + 1 = (x+1)²입니다. 완전제곱식을 활용하세요.",
+                solution: "√(x² + 2x + 1) = √((x+1)²) = |x+1| = x+1 (x→∞)<br>√(x² + 2x + 1) - ax = x + 1 - ax<br>a = 1, b = 1<br>∴ ab = 1 × 1 = 1"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(x² + 14x + 10) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.",
+                answer: 8,
+                hint: "표준적인 유형입니다. a = 1이고 b는 x의 계수의 절반입니다.",
+                solution: "√(x² + 14x + 10) ≈ x(1 + 7/x) = x + 7<br>a = 1, b = 7<br>∴ a + b = 1 + 7 = 8"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(16x² + 40x + 7) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.",
+                answer: 9,
+                hint: "√(16x²) = 4x이므로 a = 4입니다.",
+                solution: "√(16x² + 40x + 7) = 4x√(1 + 10/(4x) + 7/(16x²)) ≈ 4x(1 + 5/(4x)) = 4x + 5<br>a = 4, b = 5<br>∴ a + b = 4 + 5 = 9"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(x² + 4x + 4) - x) = k일 때, k의 값을 구하시오.",
+                answer: 2,
+                hint: "x² + 4x + 4 = (x+2)²입니다.",
+                solution: "√(x² + 4x + 4) = √((x+2)²) = x + 2 (x > 0)<br>lim(x + 2 - x) = 2<br>∴ k = 2"
+            },
+            {
+                text: "lim<sub>x→∞</sub> (√(25x² + 30x + 9) - ax) = b를 만족시키는 상수 a, b에 대하여 a + b의 값을 구하시오.",
+                answer: 8,
+                hint: "25x² + 30x + 9 = (5x + 3)²입니다. 완전제곱식을 확인하세요.",
+                solution: "25x² + 30x + 9 = (5x + 3)²<br>√((5x + 3)²) = 5x + 3 (x > 0)<br>5x + 3 - ax = b가 되려면 a = 5, b = 3<br>∴ a + b = 5 + 3 = 8"
+            }
+        ];
+
+        let currentProblem = 0;
+        let score = 0;
+        let answered = false;
+
+        function updateProgress() {
+            const progress = ((currentProblem) / problems.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `문제 ${currentProblem + 1} / ${problems.length}`;
+        }
+
+        function loadProblem() {
+            const problem = problems[currentProblem];
+            document.getElementById('problemNumber').textContent = `문제 ${currentProblem + 1}`;
+            document.getElementById('problemText').innerHTML = problem.text;
+            document.getElementById('answer').value = '';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('hintBox').style.display = 'none';
+            document.getElementById('solutionBox').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('answer').disabled = false;
+            answered = false;
+            updateProgress();
+        }
+
+        function showHint() {
+            const problem = problems[currentProblem];
+            document.getElementById('hintText').textContent = problem.hint;
+            document.getElementById('hintBox').style.display = 'block';
+        }
+
+        function checkAnswer() {
+            if (answered) return;
+
+            const userAnswer = parseFloat(document.getElementById('answer').value);
+            const problem = problems[currentProblem];
+            const feedback = document.getElementById('feedback');
+
+            if (isNaN(userAnswer)) {
+                feedback.textContent = '답을 입력해주세요.';
+                feedback.className = 'feedback incorrect';
+                feedback.style.display = 'block';
+                return;
+            }
+
+            answered = true;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('answer').disabled = true;
+
+            if (Math.abs(userAnswer - problem.answer) < 0.001) {
+                score++;
+                feedback.textContent = '정답입니다! 훌륭해요!';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.innerHTML = `오답입니다. 정답은 <strong>${problem.answer}</strong>입니다.`;
+                feedback.className = 'feedback incorrect';
+            }
+
+            feedback.style.display = 'block';
+            document.getElementById('solutionText').innerHTML = problem.solution;
+            document.getElementById('solutionBox').style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextProblem() {
+            currentProblem++;
+
+            if (currentProblem >= problems.length) {
+                showResult();
+            } else {
+                loadProblem();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizCard').style.display = 'none';
+            document.getElementById('resultCard').style.display = 'block';
+            document.getElementById('finalScore').textContent = score + ' / ' + problems.length;
+
+            let message = '';
+            const percentage = (score / problems.length) * 100;
+
+            if (percentage === 100) {
+                message = '완벽합니다! 극한의 달인이시네요!';
+            } else if (percentage >= 80) {
+                message = '훌륭해요! 거의 다 맞추셨습니다!';
+            } else if (percentage >= 60) {
+                message = '좋습니다! 조금만 더 연습하면 완벽해질 거예요!';
+            } else if (percentage >= 40) {
+                message = '괜찮아요! 힌트와 풀이를 참고해서 다시 도전해보세요!';
+            } else {
+                message = '기본 개념을 복습하고 다시 도전해보세요!';
+            }
+
+            document.getElementById('scoreText').textContent = `${problems.length}문제 중 ${score}문제 정답 - ${message}`;
+            document.getElementById('progressFill').style.width = '100%';
+            document.getElementById('progressText').textContent = '퀴즈 완료!';
+        }
+
+        function restartQuiz() {
+            currentProblem = 0;
+            score = 0;
+            document.getElementById('quizCard').style.display = 'block';
+            document.getElementById('resultCard').style.display = 'none';
+            loadProblem();
+        }
+
+        // Enter 키로 제출
+        document.getElementById('answer').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (!answered) {
+                    checkAnswer();
+                } else {
+                    nextProblem();
+                }
+            }
+        });
+
+        // 초기 로드
+        loadProblem();
+    </script>
+</body>
+</html>
